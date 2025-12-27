@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1984 - Interactive Final Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .test-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            padding: 2rem;
+            border: 1px solid #e5e7eb;
+        }
+        .correct { color: #059669; font-weight: bold; }
+        .incorrect { color: #dc2626; font-weight: bold; }
+        .answer-key { display: none; background-color: #f0fdf4; border-left: 4px solid #16a34a; padding: 1rem; margin-top: 1rem; border-radius: 0 8px 8px 0; }
+        .score-pill { position: sticky; top: 1rem; z-index: 50; }
+        select:focus, textarea:focus { outline: 2px solid #3b82f6; border-color: transparent; }
+
+        @media print {
+            .score-pill, button, .match-select, .point-select, .test-section:not(#summary-section), header p, footer, .border-t {
+                display: none !important;
+            }
+            #summary-section {
+                display: block !important;
+                border: 2px solid #000;
+                box-shadow: none;
+                margin: 0;
+                padding: 2rem;
+            }
+            body { background: white; padding: 0; }
+            .print-only { display: block !important; }
+        }
+        .print-only { display: none; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans leading-relaxed p-4 md:p-8">
+
+    <!-- Live Score Tracker -->
+    <div class="max-w-4xl mx-auto score-pill flex justify-end pointer-events-none">
+        <div class="bg-red-700 text-white px-6 py-3 rounded-full shadow-2xl font-black text-xl border-2 border-white pointer-events-auto">
+            LIVE SCORE: <span id="live-total">0</span> / 50
+        </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto -mt-12">
+        <header class="text-center mb-12 border-b-4 border-red-700 pb-6">
+            <h1 class="text-5xl font-black text-gray-900 mb-2 tracking-tighter uppercase">1984</h1>
+            <h2 class="text-2xl font-bold text-red-700 uppercase tracking-widest">Final Novel Test</h2>
+            <div class="mt-4 flex flex-col md:flex-row justify-center gap-4 text-sm font-bold uppercase text-gray-500">
+                <span>Name: ______________________</span>
+                <span>Date: ______________________</span>
+            </div>
+        </header>
+
+        <!-- Part A: Character Matching -->
+        <section class="test-section">
+            <h3 class="text-xl font-bold mb-6 text-gray-800 border-b pb-2">Part A: Character Matching (10 Points)</h3>
+            <p class="mb-6 text-gray-600 italic text-sm">Directions: Match the character with their description.</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-2 mb-8 bg-gray-100 p-4 rounded-lg text-xs font-bold uppercase">
+                <p>a. Winston</p><p>b. Julia</p><p>c. O’Brien</p><p>d. Charrington</p><p>e. Parsons</p>
+                <p>f. Syme</p><p>g. Ampleforth</p><p>h. Big Brother</p><p>i. Goldstein</p><p>j. Katherine</p>
+            </div>
+
+            <div id="matching-container" class="space-y-4">
+                <div class="flex items-start gap-3">
+                    <select onchange="updateScore()" data-ans="f" class="match-select border rounded p-1 text-sm w-12 bg-white font-bold">
+                        <option value="">--</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option>
+                    </select>
+                    <p class="text-sm">1. "It’s a beautiful thing, the destruction of words."</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <select onchange="updateScore()" data-ans="e" class="match-select border rounded p-1 text-sm w-12 bg-white font-bold">
+                        <option value="">--</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option>
+                    </select>
+                    <p class="text-sm">2. "I’m glad they got me before it went any further... Thank you for saving me."</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <select onchange="updateScore()" data-ans="c" class="match-select border rounded p-1 text-sm w-12 bg-white font-bold">
+                        <option value="">--</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option>
+                    </select>
+                    <p class="text-sm">3. "We shall meet in the place where there is no darkness."</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <select onchange="updateScore()" data-ans="b" class="match-select border rounded p-1 text-sm w-12 bg-white font-bold">
+                        <option value="">--</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option>
+                    </select>
+                    <p class="text-sm">4. "They can't get inside you."</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <select onchange="updateScore()" data-ans="a" class="match-select border rounded p-1 text-sm w-12 bg-white font-bold">
+                        <option value="">--</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option>
+                    </select>
+                    <p class="text-sm">5. "If there is hope, it lies in the proles."</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <select onchange="updateScore()" data-ans="g" class="match-select border rounded p-1 text-sm w-12 bg-white font-bold">
+                        <option value="">--</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option>
+                    </select>
+                    <p class="text-sm">6. Rhymed "rod" with "God."</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <select onchange="updateScore()" data-ans="c" class="match-select border rounded p-1 text-sm w-12 bg-white font-bold">
+                        <option value="">--</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option>
+                    </select>
+                    <p class="text-sm">7. "The object of power is power."</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <select onchange="updateScore()" data-ans="d" class="match-select border rounded p-1 text-sm w-12 bg-white font-bold">
+                        <option value="">--</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option>
+                    </select>
+                    <p class="text-sm">8. Remembers the "old days" before the Revolution.</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <select onchange="updateScore()" data-ans="b" class="match-select border rounded p-1 text-sm w-12 bg-white font-bold">
+                        <option value="">--</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option>
+                    </select>
+                    <p class="text-sm">9. "I only care about us."</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <select onchange="updateScore()" data-ans="h" class="match-select border rounded p-1 text-sm w-12 bg-white font-bold">
+                        <option value="">--</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option>
+                    </select>
+                    <p class="text-sm">10. WAR IS PEACE. FREEDOM IS SLAVERY. IGNORANCE IS STRENGTH.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part B: Multiple Choice -->
+        <section class="test-section">
+            <h3 class="text-xl font-bold mb-6 text-gray-800 border-b pb-2">Part B: Multiple Choice (15 Points)</h3>
+            <div id="mc-container" class="space-y-8">
+                <div class="mc-item" data-ans="b">
+                    <p class="text-sm font-bold mb-3">1. The clocks striking "thirteen" in the opening line immediately establishes:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q1" value="a"> a. A sense of normalcy and comfort</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q1" value="b"> b. The futuristic and distorted nature of the setting</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q1" value="c"> c. That the story takes place in a fantasy world</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q1" value="d"> d. Winston’s optimistic mood</label>
+                    </div>
+                </div>
+
+                <div class="mc-item" data-ans="c">
+                    <p class="text-sm font-bold mb-3">2. Winston's primary job at the Ministry of Truth is:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q2" value="a"> a. Spying on coworkers</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q2" value="b"> b. Creating new weapons</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q2" value="c"> c. Altering historical records</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q2" value="d"> d. Writing prole propaganda</label>
+                    </div>
+                </div>
+
+                <div class="mc-item" data-ans="c">
+                    <p class="text-sm font-bold mb-3">3. The true purpose of Newspeak is to:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q3" value="a"> a. Make communication faster</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q3" value="b"> b. Encourage poetic expression</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q3" value="c"> c. Narrow the range of thought to prevent thoughtcrime</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q3" value="d"> d. Help the Proles learn to read</label>
+                    </div>
+                </div>
+
+                <div class="mc-item" data-ans="a">
+                    <p class="text-sm font-bold mb-3">4. The glass paperweight symbolizes:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q4" value="a"> a. The beautiful, fragile, and un-altered Past</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q4" value="b"> b. The watchful eye of the Thought Police</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q4" value="c"> c. The cold reality of life in the Ministry of Love</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q4" value="d"> d. Winston's hidden wealth</label>
+                    </div>
+                </div>
+
+                <div class="mc-item" data-ans="b">
+                    <p class="text-sm font-bold mb-3">5. Before his arrest, Winston believes O’Brien is:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q5" value="a"> a. A high-ranking Thought Police agent</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q5" value="b"> b. A secret member of the anti-Party Brotherhood</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q5" value="c"> c. His long-lost uncle</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q5" value="d"> d. A prole spy</label>
+                    </div>
+                </div>
+
+                <div class="mc-item" data-ans="b">
+                    <p class="text-sm font-bold mb-3">6. The slogan "Ignorance is Strength" suggests:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q6" value="a"> a. Physical fitness is the only true power</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q6" value="b"> b. A population without knowledge is easier to control</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q6" value="c"> c. The Proles are the strongest group because they are uneducated</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q6" value="d"> d. Only children should be allowed to speak</label>
+                    </div>
+                </div>
+
+                <div class="mc-item" data-ans="b">
+                    <p class="text-sm font-bold mb-3">7. Winston and Julia’s meeting in the "Golden Country" is significant because:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q7" value="a"> a. They find a weapon to use against O'Brien</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q7" value="b"> b. It represents a return to nature and human emotion</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q7" value="c"> c. It is where the Brotherhood headquarters is located</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q7" value="d"> d. They meet Goldstein there</label>
+                    </div>
+                </div>
+
+                <div class="mc-item" data-ans="b">
+                    <p class="text-sm font-bold mb-3">8. According to Goldstein’s book, the main reason for continuous war is:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q8" value="a"> a. To conquer Eurasia once and for all</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q8" value="b"> b. To consume the surplus of standard of living to keep society intact</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q8" value="c"> c. To find a way to end all conflict forever</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q8" value="d"> d. To test new military inventions</label>
+                    </div>
+                </div>
+
+                <div class="mc-item" data-ans="c">
+                    <p class="text-sm font-bold mb-3">9. Winston's final fragment of humanity is destroyed when he:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q9" value="a"> a. Sees his decaying body in the mirror</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q9" value="b"> b. Writes "Down with Big Brother" in his diary</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q9" value="c"> c. Betrays Julia in Room 101 to save himself</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q9" value="d"> d. Admits he hates Big Brother to O'Brien</label>
+                    </div>
+                </div>
+
+                <div class="mc-item" data-ans="b">
+                    <p class="text-sm font-bold mb-3">10. The Proles are generally viewed by the Party as:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q10" value="a"> a. The most dangerous threat to stability</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q10" value="b"> b. Naturally inferior beings who do not need close monitoring</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q10" value="c"> c. Loyal citizens who should be promoted to the Inner Party</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q10" value="d"> d. Secret agents of Eurasia</label>
+                    </div>
+                </div>
+
+                <div class="mc-item" data-ans="b">
+                    <p class="text-sm font-bold mb-3">11. "Doublethink" is best defined as:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q11" value="a"> a. Thinking about two different tasks at once</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q11" value="b"> b. The ability to hold two contradictory beliefs simultaneously</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q11" value="c"> c. Re-thinking a crime before you commit it</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q11" value="d"> d. Using code to communicate with rebels</label>
+                    </div>
+                </div>
+
+                <div class="mc-item" data-ans="b">
+                    <p class="text-sm font-bold mb-3">12. The future, according to O’Brien, is a "boot stamping on...":</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q12" value="a"> a. A prole worker</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q12" value="b"> b. A human face—forever</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q12" value="c"> c. The Ministry of Truth</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q12" value="d"> d. A piece of glass</label>
+                    </div>
+                </div>
+
+                <div class="mc-item" data-ans="c">
+                    <p class="text-sm font-bold mb-3">13. Why does the Party want to "cure" Winston before killing him?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q13" value="a"> a. To make him healthy for the public to see</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q13" value="b"> b. So he can work for the Inner Party</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q13" value="c"> c. To ensure no martyrs are created and for total spiritual victory</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q13" value="d"> d. Because O'Brien secretly likes him</label>
+                    </div>
+                </div>
+
+                <div class="mc-item" data-ans="b">
+                    <p class="text-sm font-bold mb-3">14. The Ministry of Love is characterized by:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q14" value="a"> a. A beautiful park where prisoners learn history</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q14" value="b"> b. Windowless rooms and perpetual electric light</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q14" value="c"> c. Lavish dinners and comfortable beds</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q14" value="d"> d. Huge screens showing movies of Big Brother</label>
+                    </div>
+                </div>
+
+                <div class="mc-item" data-ans="c">
+                    <p class="text-sm font-bold mb-3">15. The final sentence, "He loved Big Brother," indicates:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q15" value="a"> a. Winston found a way to escape to Eastasia</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q15" value="b"> b. He is lying to avoid being shot</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q15" value="c"> c. The total erasure of his individuality and rebellious spirit</label>
+                        <label class="p-2 border rounded hover:bg-gray-50"><input type="radio" onchange="updateScore()" name="q15" value="d"> d. The Revolution has finally succeeded</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part C: Short Answer (Self-Graded) -->
+        <section class="test-section">
+            <h3 class="text-xl font-bold mb-6 text-gray-800 border-b pb-2">Part C: Short Answer (Self-Graded - 25 Points)</h3>
+            <p class="mb-6 text-gray-600 italic text-sm">Directions: Think of your answer, reveal the key, and assign yourself points (0-5) based on accuracy.</p>
+            
+            <div class="space-y-10">
+                <div class="sa-item">
+                    <p class="font-bold mb-4">1. Explain the Party slogan: "He who controls the past controls the future..."</p>
+                    <div class="flex gap-4 items-center">
+                        <button onclick="toggleAnswer('sa1-ans')" class="bg-gray-200 px-4 py-2 rounded text-sm font-bold hover:bg-gray-300">Reveal Model Answer</button>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold uppercase text-gray-400">Your Grade:</span>
+                            <select onchange="updateScore()" class="point-select border rounded p-1 text-sm font-bold">
+                                <option value="0">0 pts</option><option value="1">1 pt</option><option value="2">2 pts</option><option value="3">3 pts</option><option value="4">4 pts</option><option value="5">5 pts</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="sa1-ans" class="answer-key text-sm italic">
+                        The Party changes records to ensure they were never wrong. By controlling what people remember, they ensure the population accepts the Party's current authority as absolute and inevitable.
+                    </div>
+                </div>
+
+                <div class="sa-item">
+                    <p class="font-bold mb-4">2. What is Room 101, and why is it so effective?</p>
+                    <div class="flex gap-4 items-center">
+                        <button onclick="toggleAnswer('sa2-ans')" class="bg-gray-200 px-4 py-2 rounded text-sm font-bold hover:bg-gray-300">Reveal Model Answer</button>
+                        <select onchange="updateScore()" class="point-select border rounded p-1 text-sm font-bold">
+                            <option value="0">0 pts</option><option value="1">1 pt</option><option value="2">2 pts</option><option value="3">3 pts</option><option value="4">4 pts</option><option value="5">5 pts</option>
+                        </select>
+                    </div>
+                    <div id="sa2-ans" class="answer-key text-sm italic">
+                        Room 101 contains the "worst thing in the world" for the individual. It breaks the mind by using primal, instinctive fear to force a person to betray their final human loyalty.
+                    </div>
+                </div>
+
+                <div class="sa-item">
+                    <p class="font-bold mb-4">3. How does Winston and Julia's relationship change by the end?</p>
+                    <div class="flex gap-4 items-center">
+                        <button onclick="toggleAnswer('sa3-ans')" class="bg-gray-200 px-4 py-2 rounded text-sm font-bold hover:bg-gray-300">Reveal Model Answer</button>
+                        <select onchange="updateScore()" class="point-select border rounded p-1 text-sm font-bold">
+                            <option value="0">0 pts</option><option value="1">1 pt</option><option value="2">2 pts</option><option value="3">3 pts</option><option value="4">4 pts</option><option value="5">5 pts</option>
+                        </select>
+                    </div>
+                    <div id="sa3-ans" class="answer-key text-sm italic">
+                        It transforms from a passionate act of political rebellion into cold indifference. Both betrayed each other under torture, destroying the spiritual bond that once fueled their resistance.
+                    </div>
+                </div>
+
+                <div class="sa-item">
+                    <p class="font-bold mb-4">4. Identify Irony in the names of the four Ministries.</p>
+                    <div class="flex gap-4 items-center">
+                        <button onclick="toggleAnswer('sa4-ans')" class="bg-gray-200 px-4 py-2 rounded text-sm font-bold hover:bg-gray-300">Reveal Model Answer</button>
+                        <select onchange="updateScore()" class="point-select border rounded p-1 text-sm font-bold">
+                            <option value="0">0 pts</option><option value="1">1 pt</option><option value="2">2 pts</option><option value="3">3 pts</option><option value="4">4 pts</option><option value="5">5 pts</option>
+                        </select>
+                    </div>
+                    <div id="sa4-ans" class="answer-key text-sm italic">
+                        Ministry of Truth deals with lies/propaganda; Peace deals with war; Plenty deals with famine/scarcity; Love deals with torture and psychological breaking.
+                    </div>
+                </div>
+
+                <div class="sa-item">
+                    <p class="font-bold mb-4">5. Warning vs Prophecy? (Brief justification)</p>
+                    <div class="flex gap-4 items-center">
+                        <button onclick="toggleAnswer('sa5-ans')" class="bg-gray-200 px-4 py-2 rounded text-sm font-bold hover:bg-gray-300">Reveal Model Answer</button>
+                        <select onchange="updateScore()" class="point-select border rounded p-1 text-sm font-bold">
+                            <option value="0">0 pts</option><option value="1">1 pt</option><option value="2">2 pts</option><option value="3">3 pts</option><option value="4">4 pts</option><option value="5">5 pts</option>
+                        </select>
+                    </div>
+                    <div id="sa5-ans" class="answer-key text-sm italic">
+                        Opinion-based, but must mention surveillance, propaganda, or loss of privacy as evidence. Most consider it a warning about the fragility of objective truth and individual freedom.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Summary Section -->
+        <section id="summary-section" class="test-section border-4 border-red-700">
+            <h3 class="text-2xl font-black mb-6 text-red-700 uppercase tracking-tighter text-center">Final Score Summary</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 text-center">
+                <div class="p-4 bg-gray-100 rounded-lg">
+                    <p class="text-xs font-bold uppercase text-gray-500 mb-1">Part A: Matching</p>
+                    <p class="text-3xl font-black"><span id="summary-match">0</span> / 10</p>
+                </div>
+                <div class="p-4 bg-gray-100 rounded-lg">
+                    <p class="text-xs font-bold uppercase text-gray-500 mb-1">Part B: Multiple Choice</p>
+                    <p class="text-3xl font-black"><span id="summary-mc">0</span> / 15</p>
+                </div>
+                <div class="p-4 bg-gray-100 rounded-lg">
+                    <p class="text-xs font-bold uppercase text-gray-500 mb-1">Part C: Short Answer</p>
+                    <p class="text-3xl font-black"><span id="summary-sa">0</span> / 25</p>
+                </div>
+            </div>
+            
+            <div class="text-center bg-red-50 p-6 rounded-xl border-2 border-red-200 mb-8">
+                <p class="text-sm font-bold text-red-800 uppercase tracking-widest mb-2">Total Final Score</p>
+                <p class="text-6xl font-black text-red-700"><span id="summary-total">0</span> <span class="text-2xl text-red-500">/ 50</span></p>
+                <p id="evaluation-text" class="mt-4 text-gray-600 italic font-medium">Please complete the exam for evaluation.</p>
+            </div>
+
+            <div class="flex justify-center gap-4 no-print">
+                <button onclick="window.print()" class="bg-gray-800 hover:bg-black text-white px-8 py-3 rounded-full font-bold uppercase tracking-widest transition-all shadow-lg flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M5 4v3H4a2 2 0 00-2 2v3a2 2 0 002 2h1v2a2 2 0 002 2h6a2 2 0 002-2v-2h1a2 2 0 002-2V9a2 2 0 00-2-2h-1V4a2 2 0 00-2-2H7a2 2 0 00-2 2zm8 0H7v3h6V4zm0 8H7v4h6v-4z" clip-rule="evenodd" />
+                    </svg>
+                    Print Score Report
+                </button>
+            </div>
+
+            <!-- Print Only Message -->
+            <div class="print-only text-center mt-12 border-t pt-8 text-gray-400 text-xs italic">
+                This document is a certified record of Ingsoc Ideological Compliance.
+            </div>
+        </section>
+
+        <div class="text-center py-12 text-gray-400 font-bold uppercase tracking-widest border-t mb-20">
+            End of Oceania Loyalty Exam
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const el = document.getElementById(id);
+            el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+        }
+
+        function updateScore() {
+            let matchScore = 0;
+            let mcScore = 0;
+            let saScore = 0;
+
+            // Matching (1 pt each)
+            document.querySelectorAll('.match-select').forEach(sel => {
+                if (sel.value === sel.getAttribute('data-ans')) {
+                    matchScore += 1;
+                    sel.style.borderColor = "#059669";
+                } else if (sel.value !== "") {
+                    sel.style.borderColor = "#dc2626";
+                } else {
+                    sel.style.borderColor = "#d1d5db";
+                }
+            });
+
+            // Multiple Choice (1 pt each)
+            document.querySelectorAll('.mc-item').forEach(item => {
+                const checked = item.querySelector('input:checked');
+                if (checked && checked.value === item.getAttribute('data-ans')) {
+                    mcScore += 1;
+                }
+            });
+
+            // Short Answer Points (Manual select)
+            document.querySelectorAll('.point-select').forEach(sel => {
+                saScore += parseInt(sel.value || 0);
+            });
+
+            const total = matchScore + mcScore + saScore;
+
+            // Update UI
+            document.getElementById('live-total').innerText = total;
+            document.getElementById('summary-match').innerText = matchScore;
+            document.getElementById('summary-mc').innerText = mcScore;
+            document.getElementById('summary-sa').innerText = saScore;
+            document.getElementById('summary-total').innerText = total;
+
+            // Evaluation Text
+            const evalText = document.getElementById('evaluation-text');
+            if (total >= 45) evalText.innerText = "Doubleplusgood! You are a model citizen of Oceania.";
+            else if (total >= 30) evalText.innerText = "Orthodox enough. The Party acknowledges your compliance.";
+            else if (total > 0) evalText.innerText = "Thoughtcrime detected. Report to the Ministry of Love immediately.";
+            else evalText.innerText = "Please complete the exam for evaluation.";
+        }
+
+        // Initial score update
+        updateScore();
+    </script>
+</body>
+</html>
